@@ -17,14 +17,22 @@ export async function fetchApplications(): Promise<Application[]> {
       throw new Error(`Failed to fetch data: ${response.statusText}`);
     }
 
-    const data = await response.json();
-
-    if (data.error) {
-      console.error("Error from Apps Script:", data.error);
-      throw new Error(`Error from Apps Script: ${data.error}`);
+    // Check if the response is JSON before parsing
+    const contentType = response.headers.get("content-type");
+    if (contentType && contentType.indexOf("application/json") !== -1) {
+        const data = await response.json();
+        if (data.error) {
+          console.error("Error from Apps Script:", data.error);
+          throw new Error(`Error from Apps Script: ${data.error}`);
+        }
+        return data.applications || [];
+    } else {
+        const text = await response.text();
+        console.error("Expected JSON response, but got HTML or other content.", text);
+        // This can happen if the Apps Script is not deployed correctly with "Anyone" access.
+        throw new Error("Invalid response from server. Please check the Google Apps Script deployment.");
     }
     
-    return data.applications || [];
   } catch (error) {
     console.error('Error fetching applications:', error);
     // Return an empty array or sample data on error to prevent breaking the UI
