@@ -9,9 +9,9 @@ export function Header() {
             <Image
                 src="https://www.esencialcostarica.com/wp-content/uploads/2025/07/Logo-empaques-belen-png.webp"
                 alt="Logo Empaques Belén"
-                width={64}
-                height={64}
-                className="h-16 w-16"
+                width={128}
+                height={128}
+                className="h-16 w-auto"
                 priority
             />
             <h1 className="text-2xl font-semibold tracking-tight text-accent">
