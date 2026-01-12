@@ -35,7 +35,10 @@ export async function fetchApplications(): Promise<Application[]> {
     
   } catch (error) {
     console.error('Error fetching applications:', error);
-    // Return an empty array or sample data on error to prevent breaking the UI
-    return [];
+    // Return sample data on error to prevent breaking the UI completely
+    return [
+        { id: '1', name: 'CRM (Error)', description: 'Failed to load data from source.', status: 'offline', department: 'Error', link: '#', benefit1: 'N/A', benefit2: 'N/A', benefit3: 'N/A', imageUrl: 'https://picsum.photos/seed/error1/600/400' },
+        { id: '2', name: 'ERP (Error)', description: 'Please check the server connection.', status: 'offline', department: 'Error', link: '#', benefit1: 'N/A', benefit2: 'N/A', benefit3: 'N/A', imageUrl: 'https://picsum.photos/seed/error2/600/400' },
+    ];
   }
 }
