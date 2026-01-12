@@ -2,7 +2,7 @@ import type { Application } from './definitions';
 
 export async function fetchApplications(): Promise<Application[]> {
   // This URL should be replaced with the one from your deployed Google Apps Script.
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzoxWYE58RTJ-WzFEwqA8ik4NX2ZnxhpW6gFYjcoDxtK1cBC5wAVhZxDoxM9cjKSQbh/exec';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_IWyJAjbGArWwcDoHm27ysFy4L30-1AJcDM2JEMHtAYyXFB0FzBB6Llv4pvRhiECN/exec';
   
   try {
     const response = await fetch(APPS_SCRIPT_URL, {
