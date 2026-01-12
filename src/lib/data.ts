@@ -6,8 +6,7 @@ export async function fetchApplications(): Promise<Application[]> {
   
   try {
     const response = await fetch(APPS_SCRIPT_URL, {
-      // Revalidate the data every hour. You can adjust this value as needed.
-      next: { revalidate: 3600 },
+      cache: 'no-store', // Fetch data on every request
       redirect: 'follow',
     });
 
